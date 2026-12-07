@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owen Kearbey // OHK2110MF</title>
+<meta name="description" content="Owen Kearbey (OHK2110MF) — personal site.">
+<style>
+:root{--bg:#050805;--fg:#3dff7a;--dim:#1f9e4a;--hi:#b6ffcb;--warn:#ffcc33;--err:#ff4d5e;--acc:#33d6ff}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "JetBrains Mono","Fira Code",Consolas,monospace}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.dim{color:var(--dim)}.hi{color:var(--hi)}.warn{color:var(--warn)}.err{color:var(--err)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--dim);padding:12px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+nav .brand{margin-right:auto;color:var(--hi)}
+nav a{color:var(--fg)}
+nav a.on{color:var(--hi)}
+nav a::before{content:"[ ";color:var(--dim)}nav a::after{content:" ]";color:var(--dim)}
+nav a.on::before,nav a.on::after{color:var(--fg)}
+
+/* hero */
+header.hero{padding:70px 0 50px}
+.hero .meta{color:var(--dim)}
+h1{font-size:clamp(34px,8vw,68px);line-height:1.05;margin:10px 0;color:var(--hi);letter-spacing:-1px;cursor:default}
+.hero .user{font-size:clamp(16px,3vw,22px)}
+.hero p{max-width:60ch}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.btn{border:1px solid var(--dim);padding:6px 16px;color:var(--fg);background:none;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--fg);color:var(--hi);text-decoration:none}
+
+/* sections */
+section{padding:34px 0}
+.sec-title{display:flex;align-items:center;gap:12px;color:var(--hi);margin:0 0 20px;font-size:18px;font-weight:normal}
+.sec-title::after{content:"";flex:1;border-top:1px dashed var(--dim)}
+.sec-title span{color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+fieldset{border:1px solid var(--dim);margin:0;padding:12px 16px 14px}
+legend{padding:0 8px;color:var(--hi)}
+.tag{display:inline-block;margin:2px 6px 2px 0;border:1px solid var(--dim);padding:0 8px}
+ul.arrow{list-style:none;padding:0;margin:0}ul.arrow li::before{content:"> ";color:var(--dim)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:2px 18px}.kv dt{color:var(--dim)}.kv dd{margin:0;word-break:break-word}
+.todo{color:var(--warn)}
+footer{border-top:1px solid var(--dim);padding:24px 0 90px;color:var(--dim);font-size:13px}
+
+/* console drawer */
+#drawer{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--fg);height:44vh;max-height:420px;display:none;flex-direction:column}
+#drawer.open{display:flex}
+#dhead{display:flex;justify-content:space-between;padding:4px 20px;border-bottom:1px dashed var(--dim);color:var(--dim);font-size:13px}
+#dhead button{background:none;border:0;color:var(--dim);font:inherit;cursor:pointer}#dhead button:hover{color:var(--hi)}
+#cout{flex:1;overflow-y:auto;padding:8px 20px}
+#cout div{white-space:pre-wrap;word-break:break-word}
+.row{display:flex;gap:.6ch;padding:6px 20px 10px}
+#ps{white-space:nowrap}
+#inp{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--hi);font:inherit;caret-color:var(--fg)}
+#toggle{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--bg)}
+body.landing{overflow:hidden}
+body.landing nav,body.landing main,body.landing footer,body.landing #toggle{display:none}
+#drawer.full{top:0;height:100%;max-height:none;border-top:0}
+#drawer.full #dhead{display:none}
+#drawer.full #cout,#drawer.full .row{max-width:900px;width:100%;margin:0 auto}
+#drawer.full #cout{padding-top:28px}
+canvas#rain{position:fixed;inset:0;z-index:45;display:none;background:#000}
+@media(max-width:600px){nav .brand{width:100%}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="landing">
+
+<nav><div class="wrap">
+  <span class="brand">OHK2110MF<span class="dim">@home</span></span>
+  <a href="#about">about</a><a href="#hardware">hardware</a><a href="#skills">skills</a><a href="#interests">interests</a><a href="#contact">contact</a>
+</div></nav>
+
+<main class="wrap">
+<header class="hero" id="top">
+  <h1 id="name">Owen Kearbey</h1>
+  <div class="user hi">&gt; OHK2110MF</div>
+  <p class="dim" style="margin-top:18px">Tagline goes here. One line about who you are and what you build.</p>
+  <div class="cta">
+    <a class="btn" href="#about">./about</a>
+    <a class="btn" href="#contact">./contact</a>
+    <button class="btn" id="open2">&gt;_ open console</button>
+  </div>
+</header>
+
+<section id="about">
+  <h2 class="sec-title"><span>01</span> about</h2>
+  <fieldset><legend>whoami</legend>
+    <p class="todo">[ TODO ] Write your bio here. A few sentences on who you are.</p>
+    <dl class="kv">
+      <dt>name</dt><dd>Owen Kearbey</dd>
+      <dt>handle</dt><dd>OHK2110MF</dd>
+      <dt>location</dt><dd class="todo">[ TODO ]</dd>
+      <dt>focus</dt><dd class="todo">[ TODO ]</dd>
+    </dl>
+  </fieldset>
+</section>
+
+<section id="hardware">
+  <h2 class="sec-title"><span>02</span> hardware</h2>
+  <div class="grid" id="hw"></div>
+</section>
+
+<section id="skills">
+  <h2 class="sec-title"><span>03</span> skills</h2>
+  <div class="grid" id="sk"></div>
+</section>
+
+<section id="interests">
+  <h2 class="sec-title"><span>04</span> interests</h2>
+  <fieldset><legend>~/interests</legend><ul class="arrow" id="int"></ul></fieldset>
+</section>
+
+<section id="contact">
+  <h2 class="sec-title"><span>05</span> contact</h2>
+  <fieldset><legend>establish connection</legend><dl class="kv" id="ct"></dl></fieldset>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Owen Kearbey · OHK2110MF · press <span class="hi">`</span> to open the console · there are secrets here</div></footer>
+
+<button class="btn" id="toggle" aria-label="Toggle console">&gt;_</button>
+
+<div id="drawer" class="open full" role="dialog" aria-label="Console">
+  <div id="dhead"><span>console — type 'help' · Esc to close</span><button id="close">[x]</button></div>
+  <div id="cout"></div>
+  <div class="row"><span id="ps"></span><input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="console input"></div>
+</div>
+<canvas id="rain"></canvas>
+
+<script>
+/* ===== CONTENT — edit when you're ready to share your details ===== */
+const ME={
+  name:"Owen Kearbey", user:"OHK2110MF", host:"yourdomain.com",
+  hardware:{
+    "Daily driver":["[ TODO ] model","[ TODO ] CPU / RAM / storage"],
+    "Desktop":["[ TODO ] CPU","[ TODO ] GPU","[ TODO ] RAM"],
+    "Network / Server":["[ TODO ] router","[ TODO ] homelab"]
+  },
+  skills:{
+    "Languages":["[ TODO ]"],
+    "Systems":["[ TODO ]"],
+    "Other":["[ TODO ]"]
+  },
+  interests:["[ TODO ] add your interests"],
+  contact:{ email:"[ TODO ]", github:"[ TODO ]", other:"[ TODO ]" }
+};
+
+/* ===== EASTER EGGS (console) — add your own =====
+   Value: string | array of lines | function(args, ctx) */
+const EGGS={
+  sudo:(a,c)=>c.print(`${ME.user} is not in the sudoers file. This incident will be reported.`,"err"),
+  rm:(a,c)=>{if(a.join(" ").includes("-rf")){c.print("deleting /... just kidding.","warn");}else c.print("rm: missing operand","err");},
+  hack:async(a,c)=>{for(const l of ["[*] resolving target...","[*] bypassing firewall...","[*] injecting payload ▓▓▓▓▓▓▓▓░░ 80%","[*] injecting payload ▓▓▓▓▓▓▓▓▓▓ 100%","[+] access granted"]){c.print(l,"hi");await c.sleep(450);}c.print("just kidding.","dim");},
+  matrix:(a,c)=>c.matrix(),
+  whoami:()=>[`${ME.user} (${ME.name})`],
+  42:["The answer to life, the universe, and everything."],
+  cowsay:(a,c)=>{const t=a.join(" ")||"moo",b="-".repeat(t.length+2);c.print(` ${b}\n< ${t} >\n ${b}\n        \\   ^__^\n         \\  (oo)\\_______\n            (__)\\       )\\/\\\n                ||----w |\n                ||     ||`);},
+  secret:["Hidden commands exist. Try: xyzzy","Also: the page itself has secrets. Try the Konami code."],
+  xyzzy:(a,c)=>{c.print("Nothing happens.","dim");setTimeout(()=>c.print("...or does it?","warn"),1200);},
+  ping:["PONG. 0ms. it's all local."]
+};
+
+/* ===== SITE RENDERING ===== */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
+const lk=s=>/^https?:\/\//.test(s)?`<a href="${esc(s)}" target="_blank" rel="noopener">${esc(s)}</a>`:s.includes("@")&&!s.includes(" ")?`<a href="mailto:${esc(s)}">${esc(s)}</a>`:esc(s);
+const todo=s=>s.startsWith("[ TODO")?`<span class="todo">${esc(s)}</span>`:esc(s);
+$("#hw").innerHTML=Object.entries(ME.hardware).map(([k,v])=>`<fieldset><legend>${esc(k)}</legend><ul class="arrow">${v.map(x=>`<li>${todo(x)}</li>`).join("")}</ul></fieldset>`).join("");
+$("#sk").innerHTML=Object.entries(ME.skills).map(([k,v])=>`<fieldset><legend>${esc(k)}</legend>${v.map(x=>`<span class="tag">${todo(x)}</span>`).join("")}</fieldset>`).join("");
+$("#int").innerHTML=ME.interests.map(x=>`<li>${todo(x)}</li>`).join("");
+$("#ct").innerHTML=Object.entries(ME.contact).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v.startsWith("[ TODO")?todo(v):lk(v)}</dd>`).join("");
+$("#yr").textContent=new Date().getFullYear();
+
+/* active nav */
+const links=[...document.querySelectorAll("nav a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}}),{threshold:.3});
+document.querySelectorAll("section").forEach(s=>io.observe(s));
+
+let clicks=0;$("#name").addEventListener("click",()=>{if(++clicks===5){clicks=0;openC();cprint("you clicked my name 5 times. here's a cookie: 🍪","warn");}});
+
+/* ===== CONSOLE ===== */
+const drawer=$("#drawer"),cout=$("#cout"),inp=$("#inp");
+$("#ps").innerHTML=`<span class="hi">${ME.user}@${ME.host}</span>:<span style="color:var(--acc)">~</span>$`;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function cprint(t="",cls=""){const d=document.createElement("div");if(cls)d.className=cls;d.textContent=t;cout.appendChild(d);cout.scrollTop=cout.scrollHeight;}
+const isLanding=()=>document.body.classList.contains("landing");
+function openC(){drawer.classList.add("open");inp.focus();}
+function closeC(){if(isLanding())return;drawer.classList.remove("open");}
+function enterInterface(){
+  document.body.classList.remove("landing");drawer.classList.remove("full","open");
+  scrollTo(0,0);
+}
+function enterTerminal(){
+  document.body.classList.add("landing");drawer.classList.add("full","open");inp.focus();
+}
+function bootLines(){
+  [["OHK2110MF terminal // build 1.0","hi"],["",""],["Type 'interface' to launch the interface.","warn"],["Type 'help' to see everything else.","dim"],["",""]].forEach(([t,c])=>cprint(t,c));
+}
+$("#toggle").onclick=()=>drawer.classList.contains("open")?closeC():openC();
+bootLines();inp.focus();
+$("#open2").onclick=openC;$("#close").onclick=closeC;
+addEventListener("keydown",e=>{
+  if(isLanding())return;
+  if(e.key==="`"&&document.activeElement!==inp){e.preventDefault();drawer.classList.contains("open")?closeC():openC();}
+  else if(e.key==="Escape")closeC();
+});
+const pad=(s,n)=>s+" ".repeat(Math.max(1,n-s.length));
+const secs=["about","hardware","skills","interests","contact"];
+const CMDS={
+  help:()=>{cprint("Commands:","hi");[["interface","launch the graphical interface"],["terminal","return to full-screen terminal"],["goto <section>","jump to: "+secs.join(", ")],["about / hardware / skills / interests / contact","scroll to section"],["theme <name>","green | amber | cyan | red"],["clear","clear console"],["exit","close console"]].forEach(([c,d])=>cprint("  "+pad(c,50)+d));cprint("Some commands are not listed.","dim");},
+  interface:()=>{cprint("launching interface...","dim");setTimeout(enterInterface,350);},
+  terminal:()=>{if(isLanding())cprint("already in the terminal.","dim");else enterTerminal();},
+  goto:a=>{if(secs.includes(a[0])){cprint("-> "+a[0]);if(isLanding())enterInterface();setTimeout(()=>$("#"+a[0]).scrollIntoView(),50);}else cprint("usage: goto "+secs.join("|"),"warn");},
+  clear:()=>{cout.innerHTML="";},exit:()=>isLanding()?cprint("type 'interface' to enter the site.","warn"):closeC(),date:()=>cprint(new Date().toString()),echo:a=>cprint(a.join(" ")),
+  theme:a=>{const T={green:["#3dff7a","#1f9e4a","#b6ffcb"],amber:["#ffb000","#a06e00","#ffe0a0"],cyan:["#33d6ff","#1b8aa8","#bff0ff"],red:["#ff4d5e","#a02a35","#ffc0c6"]},t=T[a[0]];if(!t)return cprint("usage: theme green|amber|cyan|red","warn");const s=document.documentElement.style;s.setProperty("--fg",t[0]);s.setProperty("--dim",t[1]);s.setProperty("--hi",t[2]);cprint("theme: "+a[0],"dim");}
+};
+secs.forEach(s=>CMDS[s]=()=>CMDS.goto([s]));
+const ctx={print:cprint,sleep,matrix};
+let hist=[],hi=0;
+async function exec(line){
+  line=line.trim();if(!line)return;cprint(`$ ${line}`,"hi");hist.push(line);hi=hist.length;
+  const[cmd,...args]=line.split(/\s+/),k=cmd.toLowerCase();
+  if(CMDS[k])return CMDS[k](args);
+  const e=EGGS[k];if(e!==undefined){if(typeof e==="function"){const r=await e(args,ctx);if(Array.isArray(r))r.forEach(l=>cprint(l));return;}return(Array.isArray(e)?e:[e]).forEach(l=>cprint(l));}
+  cprint(`${cmd}: command not found. Try 'help'.`,"err");
+}
+inp.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){const v=inp.value;inp.value="";exec(v);}
+  else if(e.key==="ArrowUp"){if(hi>0)inp.value=hist[--hi];e.preventDefault();}
+  else if(e.key==="ArrowDown"){inp.value=hi<hist.length-1?hist[++hi]:(hi=hist.length,"");e.preventDefault();}
+  else if(e.key==="Tab"){e.preventDefault();const m=Object.keys(CMDS).filter(c=>c.startsWith(inp.value.toLowerCase()));if(inp.value&&m.length===1)inp.value=m[0];}
+});
+
+/* effects */
+function matrix(){
+  const c=$("#rain"),x=c.getContext("2d");c.style.display="block";c.width=innerWidth;c.height=innerHeight;
+  const n=Math.floor(c.width/16),y=Array(n).fill(0);
+  const iv=setInterval(()=>{x.fillStyle="rgba(0,0,0,.08)";x.fillRect(0,0,c.width,c.height);x.fillStyle="#3dff7a";x.font="16px monospace";y.forEach((v,i)=>{x.fillText(String.fromCharCode(0x30A0+Math.random()*96),i*16,v*16);y[i]=v*16>c.height&&Math.random()>.975?0:v+1;});},45);
+  const stop=()=>{clearInterval(iv);c.style.display="none";removeEventListener("keydown",stop);removeEventListener("click",stop);};
+  setTimeout(()=>{addEventListener("keydown",stop);addEventListener("click",stop);},300);
+}
+/* konami code on the page itself */
+const K=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];let ki=0;
+addEventListener("keydown",e=>{if(document.activeElement===inp)return;ki=(e.key===K[ki]||e.key.toLowerCase()===K[ki])?ki+1:0;if(ki===K.length){ki=0;matrix();}});
+</script>
+</body>
+</html>
